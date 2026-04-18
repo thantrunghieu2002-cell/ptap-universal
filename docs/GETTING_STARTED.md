@@ -19,7 +19,7 @@ Clone PTAP into your project:
 
 ```bash
 # From your project root
-git clone https://github.com/<org>/ptap-universal .ptap-universal
+git clone https://github.com/thantrunghieu2002-cell/ptap-universal .ptap-universal
 
 # Copy skill into Claude Code structure
 mkdir -p .claude/skills/ptap

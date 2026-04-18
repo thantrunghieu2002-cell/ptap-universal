@@ -115,7 +115,7 @@ ptap-universal/
 Clone into your project's `.claude/` directory:
 
 ```bash
-git clone https://github.com/<your-org>/ptap-universal .ptap-universal
+git clone https://github.com/thantrunghieu2002-cell/ptap-universal .ptap-universal
 
 # Link into Claude Code structure
 cp -r .ptap-universal/skills/ptap .claude/skills/
