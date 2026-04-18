@@ -1,0 +1,48 @@
+# PTAP operational files (user-specific, don't commit)
+.ptap-log.jsonl
+.ptap-feedback.jsonl
+.ptap-briefing-latest.md
+.ptap-hook.log
+.ptap-proposals/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Custom user content (they should have their own)
+user_trap_index.yaml
+user_task_taxonomy.yaml
+user_project_context.yaml

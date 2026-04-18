@@ -1,0 +1,59 @@
+# PTAP Project Context — Per-Project Customization Template
+# Copy one instance per project you work with.
+# Helps PTAP load right context when user mentions the project.
+
+meta:
+  template_version: "1.0.0"
+
+# ═══════════════════════════════════════════════════════════
+# PROJECT SPECIFICATION
+# ═══════════════════════════════════════════════════════════
+
+projects:
+
+  # Example entry (replace with your actual projects):
+  example_project:
+    status: "active | done | paused | onboarding"
+    maturity: "high | medium | low"
+    description: "One-sentence project description"
+
+    # Semantic layer files (if any)
+    semantic_layer:
+      - "path/to/your/project/semantic-layer.yaml"
+      - "path/to/metrics.yml"
+
+    # Hardened/final artifacts (cannot modify without change request)
+    hardened_artifacts:
+      - "path/to/HARDENED-ARTIFACTS.yaml"
+
+    # Known traps specific to this project
+    known_traps: []
+      # Reference trap IDs from trap_index.yaml Category D
+      # Example: [DOMAIN-001, DOMAIN-002]
+
+    # Current issues / limitations
+    current_issues: []
+      # Example: "Parser bug in module X (tracked in issue #123)"
+
+    # Stakeholders + roles
+    stakeholders:
+      - name: "Person 1"
+        role: "primary reviewer"
+      - name: "Person 2"
+        role: "domain expert"
+
+    # Keywords that indicate this project when user mentions them
+    detection_keywords:
+      - "project-short-name"
+      - "project-codename"
+
+# ═══════════════════════════════════════════════════════════
+# CUSTOMIZATION GUIDE
+# ═══════════════════════════════════════════════════════════
+
+customization_notes: |
+  - Create one entry per active project
+  - Update maturity as project progresses (onboarding → low → medium → high)
+  - Add known_traps as you discover them in the project
+  - List stakeholders for PTAP to reference when asking about approvers
+  - detection_keywords help PTAP auto-match "work on X" mentions to project

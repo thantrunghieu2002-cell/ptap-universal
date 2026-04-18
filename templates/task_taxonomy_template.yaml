@@ -1,0 +1,164 @@
+# PTAP Task Taxonomy — Universal Template
+# Copy to your workspace and customize task types + keywords for your domain.
+
+meta:
+  version: "1.0.0"
+  generated: "YYYY-MM-DD"
+
+# ═══════════════════════════════════════════════════════════
+# TASK TYPE HIERARCHY
+# ═══════════════════════════════════════════════════════════
+
+task_types:
+
+  # ─── Deliverable work (HIGH priority, full PTAP) ───
+
+  deliverable_build:
+    description: "Build concrete artifact for delivery (document, dashboard, report, code, spec, etc.)"
+    priority: HIGH
+    ptap_required: YES
+    subtypes:
+      # Customize subtypes per your domain. Examples:
+      # document: {keywords: [docx, write document, write report]}
+      # dashboard: {keywords: [dashboard, visualization, chart]}
+      # codebase: {keywords: [build feature, implement, develop]}
+      # spec: {keywords: [spec, design doc, RFC]}
+
+  deliverable_fix:
+    description: "Patch existing deliverable (bug fix, content update, version bump)"
+    priority: HIGH
+    ptap_required: YES
+
+  # ─── Research & Analysis (MEDIUM) ───
+
+  research:
+    description: "Gather information, explore domain, study external knowledge"
+    priority: MEDIUM
+    ptap_required: OPTIONAL
+
+  analysis:
+    description: "Analyze data, situation, options → produce insights/recommendation"
+    priority: MEDIUM
+    ptap_required: YES
+
+  # ─── Discussion (LOW — often skip PTAP) ───
+
+  discussion:
+    description: "Open-ended dialogue — brainstorm, Q&A, strategic conversation"
+    priority: LOW
+    ptap_required: NO
+
+  # ─── Maintenance & Operations ───
+
+  maintenance:
+    description: "Maintain governance, memory, workspace health"
+    priority: MEDIUM
+    ptap_required: YES
+
+  project_onboarding:
+    description: "Set up new project — kickoff, structure, initial semantic layer"
+    priority: HIGH
+    ptap_required: YES
+
+  # ─── Communication ───
+
+  communication:
+    description: "Meeting notes, briefing, stakeholder update, email"
+    priority: MEDIUM
+    ptap_required: OPTIONAL
+
+  # ─── Verification ───
+
+  audit:
+    description: "Verify existing output quality, detect errors, adversarial review"
+    priority: HIGH
+    ptap_required: YES
+
+  # ─── Process Execution ───
+
+  process_execution:
+    description: "Run defined workflow end-to-end"
+    priority: MEDIUM
+    ptap_required: OPTIONAL
+
+  # ─── Trivial ───
+
+  trivial:
+    description: "Quick lookups, single-value queries, simple acknowledgments"
+    priority: NONE
+    ptap_required: NO
+
+  # ─── Meta ───
+
+  meta_ptap:
+    description: "Building/modifying PTAP itself"
+    priority: HIGH
+    ptap_required: SIMPLIFIED
+
+  crisis:
+    description: "Urgent issue, time-sensitive, production down"
+    priority: CRITICAL
+    ptap_required: YES
+
+  flywheel:
+    description: "Capture learning, propose new mechanism, update trap index"
+    priority: HIGH
+    ptap_required: YES
+
+# ═══════════════════════════════════════════════════════════
+# CLASSIFIER HINTS (for LLM semantic understanding)
+# ═══════════════════════════════════════════════════════════
+
+classifier_hints:
+
+  # Word count heuristics
+  word_count:
+    under_20: "Lean toward trivial/discussion"
+    20_to_100: "Lean toward research/analysis/discussion"
+    over_100: "Lean toward deliverable/project"
+
+  # Keyword triggers (customize per your domain language)
+  keyword_triggers:
+    strong_deliverable: [build, create, generate, make, produce, develop, write, ship]
+    strong_fix: [fix, patch, update, repair, debug, resolve]
+    strong_research: [research, explore, study, investigate, learn]
+    strong_discussion: [discuss, think, opinion, consider]
+    strong_audit: [audit, verify, check, review, validate]
+    strong_trivial: [ok, thanks, noted, got it, quick]
+
+  # File context hints
+  file_context:
+    has_data: "Likely deliverable or analysis"
+    has_code: "Likely deliverable or fix"
+    has_document: "Likely deliverable or review"
+
+# ═══════════════════════════════════════════════════════════
+# PTAP INVOCATION POLICY
+# ═══════════════════════════════════════════════════════════
+
+ptap_invocation_policy:
+
+  auto_skip:
+    task_types: [trivial, discussion]
+    user_keywords: ["skip ptap", "quick", "just do it", "no briefing"]
+
+  auto_trigger_with_confirm:
+    task_types: [deliverable_build, deliverable_fix, project_onboarding, crisis, audit]
+    requires_user_confirm: TRUE
+
+  user_force:
+    keywords: ["ptap", "strict", "full briefing", "full governance", "be thorough"]
+
+  user_override_skip:
+    keywords: ["skip ptap", "quick", "fast", "no briefing"]
+
+# ═══════════════════════════════════════════════════════════
+# CUSTOMIZATION NOTES
+# ═══════════════════════════════════════════════════════════
+
+customization:
+  - "Keep universal task types"
+  - "Add domain-specific subtypes under deliverable_build.subtypes"
+  - "Customize keyword_triggers to match your team's language"
+  - "Add project-specific keywords if you have recurring project names"
+  - "Adjust word_count thresholds based on your team's writing style"

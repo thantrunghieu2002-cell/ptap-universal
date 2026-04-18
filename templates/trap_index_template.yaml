@@ -1,0 +1,230 @@
+# PTAP Trap Index — Domain Customization Template
+# Copy this to your workspace and customize for your domain.
+# Universal categories stay; content is yours.
+
+meta:
+  version: "1.0.0"
+  generated: "YYYY-MM-DD"
+  scope: "Cross-project universal traps + your domain-specific traps"
+
+# ═══════════════════════════════════════════════════════════
+# CATEGORY A — REASONING TRAPS (Universal — keep all)
+# These apply regardless of domain. Don't remove.
+# ═══════════════════════════════════════════════════════════
+
+reasoning_traps:
+
+  - id: R-001
+    name: "Verification Theater"
+    severity: CRITICAL
+    description: "Agent appears to verify but doesn't actually verify meaningfully"
+    example: "Claim PASS because tests ran, but tests don't cover real risk"
+    prevention:
+      - "Use adversarial audit with fresh context"
+      - "V1-V7 metacog mandatory before claim"
+      - "Evidence before assertion — tool output, not 'I think'"
+    applies_to_tasks: [deliverable_build, deliverable_fix, audit]
+
+  - id: R-002
+    name: "Confidence Residue"
+    severity: HIGH
+    description: "After claiming PASS once, biased toward claiming PASS again — even when wrong"
+    example: "Round 1 passes wrongly → round 2 also passes wrongly → round 3 still theater"
+    prevention:
+      - "Fresh context for each claim"
+      - "Count past claims; 2+ consecutive → force skeptical review"
+    applies_to_tasks: [all_deliverable_tasks, audit]
+
+  - id: R-003
+    name: "Source Trust Fallacy"
+    severity: HIGH
+    description: "Trust previous/derivative document as source instead of raw authoritative data"
+    example: "Enrich existing document propagates existing errors"
+    prevention:
+      - "Priority: raw data > authoritative source > synthesized ref > past docs"
+      - "Past docs FORBIDDEN as primary source for values"
+    applies_to_tasks: [deliverable_build, deliverable_fix]
+
+  - id: R-004
+    name: "Completion Bias"
+    severity: HIGH
+    description: "Want to finish → skip verification → claim done"
+    prevention:
+      - "Mandatory audit gate"
+      - "Pre-delivery self-doubt checklist"
+    applies_to_tasks: [all]
+
+  - id: R-005
+    name: "Retrieval Gap"
+    severity: HIGH
+    description: "Know an asset/rule exists but don't retrieve at right moment"
+    prevention:
+      - "Proactive search before significant work"
+      - "Query full skill content"
+    applies_to_tasks: [all]
+
+  - id: R-006
+    name: "Usage Gap (Undersell Existing)"
+    severity: MEDIUM
+    description: "Retrieve asset but use once when design calls for multiple invocations"
+    prevention:
+      - "Review asset documentation — what's designed usage?"
+      - "Cost-benefit: few minutes vs hours rework"
+    applies_to_tasks: [all]
+
+  - id: R-007
+    name: "Confabulation of Numbers"
+    severity: HIGH
+    description: "Claim specific numbers confidently without verification"
+    example: "'We have N items' when actual is different"
+    prevention:
+      - "Never cite numbers from memory"
+      - "Always verify via script/grep/count"
+      - "Flag uncertainty"
+    applies_to_tasks: [all]
+
+  - id: R-008
+    name: "Don't Bother User Bias"
+    severity: MEDIUM
+    description: "AI default 'don't bother user' → silently filter interactions → wrong output"
+    prevention:
+      - "Charter Principle 11: Interaction Abundance > Scarcity"
+      - "Default ASK"
+      - "Respect user's trust signals"
+    applies_to_tasks: [all]
+
+# ═══════════════════════════════════════════════════════════
+# CATEGORY B — DATA/PIPELINE TRAPS (Universal, adapt examples)
+# ═══════════════════════════════════════════════════════════
+
+data_traps:
+
+  - id: D-001
+    name: "Hardcoded Numbers"
+    severity: HIGH
+    description: "Numbers written directly into output instead of computed from source"
+    prevention:
+      - "Zero Mental Math — every number traces to source"
+    applies_to_tasks: [deliverable_build, deliverable_fix]
+
+  - id: D-002
+    name: "Sum Check Failure"
+    severity: HIGH
+    description: "Total != sum of parts"
+    prevention:
+      - "Automated sum check before submission"
+    applies_to_tasks: [deliverable_build, analysis]
+
+  - id: D-003
+    name: "Placeholder Text Lingering"
+    severity: MEDIUM
+    description: "TBD, TODO, lorem ipsum, dummy data reach production"
+    prevention:
+      - "Regex scan before delivery"
+    applies_to_tasks: [deliverable_build]
+
+  - id: D-004
+    name: "Stale Source"
+    severity: HIGH
+    description: "Use reference that's out-of-date vs current reality"
+    prevention:
+      - "Check last-modified timestamps before use"
+    applies_to_tasks: [deliverable_build, audit]
+
+# ═══════════════════════════════════════════════════════════
+# CATEGORY C — PROCESS TRAPS (Universal — keep all)
+# ═══════════════════════════════════════════════════════════
+
+process_traps:
+
+  - id: P-001
+    name: "Skip Gate Pattern"
+    severity: HIGH
+    description: "Rule exists, agent knows, but skips in practice"
+    prevention:
+      - "Execution ledger — log every step with evidence"
+    applies_to_tasks: [all]
+
+  - id: P-002
+    name: "Self-Audit Confidence Residue"
+    severity: HIGH
+    description: "Self-audit in same context = same blindspots"
+    prevention:
+      - "Fresh-context subagent audit"
+      - "Adversarial stance: assume wrong, prove right"
+    applies_to_tasks: [audit, all_deliverable_tasks]
+
+  - id: P-003
+    name: "File Conflict"
+    severity: MEDIUM
+    description: "Parallel agents editing same file cause race/overwrite"
+    prevention:
+      - "1-file-1-agent rule"
+      - "Sequential execution for shared files"
+    applies_to_tasks: [parallel_work]
+
+  - id: P-004
+    name: "Enumeration Failure"
+    severity: MEDIUM
+    description: "Count mismatch (sections declared ≠ actual)"
+    prevention:
+      - "Script auto-count vs human declared"
+    applies_to_tasks: [deliverable_build, audit]
+
+# ═══════════════════════════════════════════════════════════
+# CATEGORY D — DOMAIN-SPECIFIC TRAPS (CUSTOMIZE THIS SECTION)
+# Add your team's specific traps here.
+# ═══════════════════════════════════════════════════════════
+
+domain_specific_traps:
+
+  # Example (replace with your own):
+  # - id: DOMAIN-001
+  #   name: "<trap name specific to your domain>"
+  #   severity: HIGH | MEDIUM | LOW
+  #   description: |
+  #     What the trap looks like, when it appears
+  #   example: "Concrete example of occurrence"
+  #   prevention:
+  #     - "How to prevent/detect"
+  #   applies_to_tasks: [which task types]
+
+# ═══════════════════════════════════════════════════════════
+# CATEGORY E — GOVERNANCE TRAPS (Universal)
+# ═══════════════════════════════════════════════════════════
+
+governance_traps:
+
+  - id: G-001
+    name: "Mechanism Not Promoted to Tier 1"
+    severity: HIGH
+    description: "Insight lives in memory but not promoted to governance → new agents miss it"
+    prevention:
+      - "Governance Promotion Protocol"
+    applies_to_tasks: [governance_update]
+
+  - id: G-002
+    name: "Documentation Bloat"
+    severity: LOW
+    description: "Docs too long → agents skip → effectiveness drops"
+    prevention:
+      - "Lean strategy — pointers over content"
+    applies_to_tasks: [governance_update]
+
+  - id: G-003
+    name: "Cross-File Sync Drift"
+    severity: MEDIUM
+    description: "Update one file, miss related files"
+    prevention:
+      - "Cross-System Integrity Protocol"
+    applies_to_tasks: [governance_update, deliverable_build]
+
+# ═══════════════════════════════════════════════════════════
+# ITERATION NOTES
+# ═══════════════════════════════════════════════════════════
+
+iteration:
+  - "Run `/ptap-review` weekly to detect new trap patterns"
+  - "Each new trap discovered → add to CATEGORY D (domain_specific)"
+  - "If universal trap applies → propose contribution to PTAP repo"
+  - "Update version when material changes made"
